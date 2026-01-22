@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+/* main wrapper */
+.wrapper{
+  display:flex;
+  align-items:center;
+  gap:60px;
+}
+
+/* side content */
+.side{
+  text-align:center;
+}
+
+.side h1{
+  font-size:70px;
+  letter-spacing:6px;
+  color:rgba(255,255,255,0.2);
+}
+
+.side img{
+  width:200px;
+  margin-top:20px;
+  filter:drop-shadow(0 10px 25px rgba(0,0,0,0.4));
+}
+
+/* calculator box */
+#container{
+  width:420px;
+  background:#0f1225;
+  padding:25px;
+  border-radius:25px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.6);
+  display:flex;
+  flex-direction:column;
+}
+
+input{
+  height:60px;
+  font-size:28px;
+  text-align:right;
+  border-radius:15px;
+  margin-bottom:18px;
+  padding-right:15px;
+  background:#1b1f3b;
+  color:white;
+  border:none;
+  outline:none;
+}
+
+#btncontainer{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+
+#btncontainer button{
+  height:60px;
+  font-size:20px;
+  border-radius:15px;
+  cursor:pointer;
+  border:none;
+  background:#2a2f55;
+  color:white;
+  transition:0.2s;
+}
+
+#btncontainer button:active{
+  transform:scale(0.9);
+}
+
+/* Row hover effects */
+#btncontainer button:nth-child(-n+4):hover{
+  box-shadow:0 0 12px #ff4b8b,0 0 25px #ff4b8b;
+}
+
+#btncontainer button:nth-child(n+5):nth-child(-n+8):hover{
+  box-shadow:0 0 12px #ffd200,0 0 25px #ffd200;
+}
+
+#btncontainer button:nth-child(n+9):nth-child(-n+12):hover{
+  box-shadow:0 0 12px #00ff99,0 0 25px #00ff99;
+}
+
+#btncontainer button:nth-child(n+13):nth-child(-n+16):hover{
+  box-shadow:0 0 12px #00c6ff,0 0 25px #00c6ff;
+}
+
+#btncontainer button:nth-child(n+17):hover{
+  box-shadow:0 0 12px #a855f7,0 0 25px #a855f7;
+}
+
+/* mobile responsive */
+@media(max-width:768px){
+  .wrapper{
+    flex-direction:column;
+    gap:30px;
+  }
+  .side h1{
+    font-size:40px;
+  }
+  #container{
+    width:90vw;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- side text + image -->
+  <div class="side">
+    <h1>CALCULATOR</h1>
+    <img src="https://cdn-icons-png.flaticon.com/512/2721/2721290.png" alt="calculator">
+  </div>
+
+  <!-- calculator -->
+  <div id="container">
+    <input type="text" disabled>
+
+    <div id="btncontainer">
+      <button>AC</button>
+      <button>DLT</button>
+      <button>/</button>
+      <button>*</button>
+
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button>-</button>
+
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button>+</button>
+
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button>%</button>
+
+      <button>00</button>
+      <button>0</button>
+      <button>.</button>
+      <button>=</button>
+    </div>
+  </div>
+
+</div>
+<script>
+const inp = document.querySelector("input");
+const btnContainer = document.getElementById("btncontainer");
+
+function playSound(){
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ctx.createOscillator();
+  osc.frequency.value = 500;
+  osc.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.05);
+}
+
+function calc(event){
+  const btnClicked = event.target.closest("button");
+  if(!btnClicked) return;
+
+  playSound();
+
+  let value = btnClicked.innerText;
+
+  switch(value){
+    case 'AC':
+      inp.value = '';
+      break;
+
+    case 'DLT':
+      inp.value = inp.value.slice(0, -1);
+      break;
+
+    case '=':
+      try{
+        inp.value = eval(inp.value);
+      }catch{
+        inp.value = 'Error';
+      }
+      break;
+
+    default:
+      inp.value += value;
+  }
+}
+
+btnContainer.addEventListener("click", calc);
+</script>
+
+</body>
+</html>
